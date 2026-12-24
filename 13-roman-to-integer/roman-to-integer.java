@@ -1,9 +1,10 @@
 class Solution {
     public int romanToInt(String s) {
         int result = 0;
-        for(int i=0; i<s.length(); i++){
+        for (int i = 0; i < s.length(); i++) {
             int current = value(s.charAt(i));
-            if( i+1<s.length() && current<value(s.charAt(i+1))){
+            if (i < s.length() - 1 &&
+                current < value(s.charAt(i + 1))) {
                 result -= current;
             } else {
                 result += current;
@@ -11,9 +12,8 @@ class Solution {
         }
         return result;
     }
-
     public int value(char ch) {
-        switch(ch){
+        switch (ch) {
             case 'I': return 1;
             case 'V': return 5;
             case 'X': return 10;
